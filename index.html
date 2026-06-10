@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+
+
+    <div style="border: 2px solid black; padding: 15px; margin-bottom: 20px; background-color: #f9f9f9;">
+        <h3>Поточні дані прямокутника:</h3>
+        <p id="rectInfo" style="font-weight: bold; color: blue;">-</p>
+        <p id="rectStats">-</p>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <h3>Зміна розмірів</h3>
+        Введіть значення: <input type="number" id="sizeVal" placeholder="Наприклад: 5">
+        <button id="btnWidth">Змінити ширину</button>
+        <button id="btnHeight">Змінити висоту</button>
+        <button id="btnBoth">Змінити і те, і інше</button>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <h3>Зміщення (рух)</h3>
+        Введіть зсув: <input type="number" id="moveVal" placeholder="Наприклад: 10">
+        <button id="btnMoveX">Зсунути по X</button>
+        <button id="btnMoveY">Зсунути по Y</button>
+        <button id="btnMoveXY">Зсунути по X та Y</button>
+    </div>
+
+    <div style="border: 1px solid gray; padding: 10px;">
+        <h3>Перевірка точки</h3>
+        Точка X: <input type="number" id="pointX">
+        Точка Y: <input type="number" id="pointY">
+        <button id="btnCheckPoint">Перевірити точку</button>
+        <p>Результат: <span id="pointRes" style="font-weight: bold; color: red;">-</span></p>
+    </div>
+
+
+    <script>
+
+        let rect = {
+            x1: 0,
+            y1: 0,
+            x2: 20,
+            y2: 10
+        };
+
+
+        function getInfo(r) {
+            return "Ліва верхня: (" + r.x1 + ", " + r.y1 + ") | Права нижня: (" + r.x2 + ", " + r.y2 + ")";
+        }
+
+        function getWidth(r) {
+            return r.x2 - r.x1;
+        }
+
+        function getHeight(r) {
+            return r.y2 - r.y1;
+        }
+
+        function getArea(r) {
+            return getWidth(r) * getHeight(r);
+        }
+
+        function getPerimeter(r) {
+            return (getWidth(r) + getHeight(r)) * 2;
+        }
+
+        function changeWidth(r, amount) {
+            r.x2 = r.x2 + amount;
+        }
+
+        function changeHeight(r, amount) {
+            r.y2 = r.y2 + amount;
+        }
+
+
+        function changeSize(r, wAmount, hAmount) {
+            changeWidth(r, wAmount);
+            changeHeight(r, hAmount);
+        }
+
+        function moveX(r, shift) {
+            r.x1 = r.x1 + shift;
+            r.x2 = r.x2 + shift;
+        }
+
+        function moveY(r, shift) {
+            r.y1 = r.y1 + shift;
+            r.y2 = r.y2 + shift;
+        }
+
+        function moveXY(r, shiftX, shiftY) {
+            moveX(r, shiftX);
+            moveY(r, shiftY);
+        }
+
+
+        function isPointInside(r, px, py) {
+            if (px >= r.x1 && px <= r.x2 && py >= r.y1 && py <= r.y2) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+        function updateScreen() {
+            document.getElementById('rectInfo').textContent = getInfo(rect);
+            document.getElementById('rectStats').textContent = 
+                "Ширина: " + getWidth(rect) + 
+                " | Висота: " + getHeight(rect) + 
+                " | Площа: " + getArea(rect) + 
+                " | Периметр: " + getPerimeter(rect);
+        }
+
+        document.getElementById('btnWidth').onclick = function() {
+            let val = Number(document.getElementById('sizeVal').value);
+            changeWidth(rect, val);
+            updateScreen();
+        };
+
+        document.getElementById('btnHeight').onclick = function() {
+            let val = Number(document.getElementById('sizeVal').value);
+            changeHeight(rect, val);
+            updateScreen();
+        };
+
+        document.getElementById('btnBoth').onclick = function() {
+            let val = Number(document.getElementById('sizeVal').value);
+            changeSize(rect, val, val); // змінюємо на однакове значення для простоти
+            updateScreen();
+        };
+
+        // Кліки для переміщення
+        document.getElementById('btnMoveX').onclick = function() {
+            let val = Number(document.getElementById('moveVal').value);
+            moveX(rect, val);
+            updateScreen();
+        };
+
+        document.getElementById('btnMoveY').onclick = function() {
+            let val = Number(document.getElementById('moveVal').value);
+            moveY(rect, val);
+            updateScreen();
+        };
+
+        document.getElementById('btnMoveXY').onclick = function() {
+            let val = Number(document.getElementById('moveVal').value);
+            moveXY(rect, val, val); // зміщуємо однаково по обох осях
+            updateScreen();
+        };
+
+        document.getElementById('btnCheckPoint').onclick = function() {
+            let px = Number(document.getElementById('pointX').value);
+            let py = Number(document.getElementById('pointY').value);
+            
+            if (isPointInside(rect, px, py)) {
+                document.getElementById('pointRes').textContent = "Точка всередині прямокутника!";
+            } else {
+                document.getElementById('pointRes').textContent = "Точка зовні!";
+            }
+        };
+
+        updateScreen();
+
+    </script>
+
+</body>
+</html>
